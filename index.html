@@ -142,9 +142,6 @@
         <div class="card"><h3>Hybrid network with BGP</h3>
           <p>Site-to-site IPsec VPN between AWS and on-prem firewalls with BGP dynamic routing. I did the cost analysis (VGW vs TGW), troubleshot routing between the two sides, and wrote the RCA for an outage.</p>
           <span class="tag">aws</span><span class="tag">networking</span></div>
-        <div class="card"><h3>IAM restructure, nothing recreated</h3>
-          <p>Moved IAM into an account-level stack using state import and moved blocks. Nothing was recreated and access was never disrupted. EKS access is limited to IAM identities that are checked at plan time.</p>
-          <span class="tag">opentofu</span><span class="tag">iam</span></div>
         <div class="card"><h3>SIP edge on EKS</h3>
           <p>Kamailio runs behind public and internal NLBs that keep the client source IP over UDP, TCP and TLS. Certificates and DNS are automated.</p>
           <span class="tag">kamailio</span><span class="tag">nlb</span></div>
