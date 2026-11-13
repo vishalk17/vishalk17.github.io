@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vishal Kapadi · Sr. DevOps Engineer</title>
+  <meta name="description" content="Vishal Kapadi: Senior DevOps Engineer working with Kubernetes, AWS EKS, OpenTofu/Terraform and VoIP platforms. Based in Ahmedabad, India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f8fa; --surface: #ffffff; --text: #16181d; --muted: #5b6270;
+      --line: #e3e6eb; --accent: #2563eb; --accent-soft: #e8efff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0d1117; --surface: #151b23; --text: #e6edf3; --muted: #9aa4b2;
+              --line: #262d37; --accent: #5b9dff; --accent-soft: #16243d; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+           font: 16px/1.6 Inter, system-ui, sans-serif; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+    nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent);
+          backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; gap: 20px; align-items: center; height: 56px; overflow-x: auto; }
+    nav .brand { font-weight: 700; color: var(--text); margin-right: auto; white-space: nowrap; }
+    nav a { color: var(--muted); font-size: 14px; white-space: nowrap; }
+
+    header { padding: 72px 0 48px; }
+    .eyebrow { font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: 14px; }
+    h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 8px 0 16px; letter-spacing: -0.02em; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 680px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line);
+           background: var(--surface); color: var(--text); font-weight: 500; font-size: 14px; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 40px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .stat b { display: block; font-size: 26px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 24px; margin: 0 0 24px; }
+    h3 { font-size: 17px; margin: 0 0 4px; }
+    .muted { color: var(--muted); }
+
+    .job { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+    .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .job ul { margin: 0; padding-left: 20px; }
+    .job li { margin: 6px 0; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+    .card p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .tag { display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--accent);
+           background: var(--accent-soft); padding: 2px 8px; border-radius: 99px; margin: 8px 4px 0 0; }
+
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { font-size: 13px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); }
+
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#">vishalk17</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Highlights</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="resume.html">Resume</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">$ whoami</div>
+      <h1>Vishal Kapadi</h1>
+      <p class="lead">Senior DevOps Engineer at <b>Ecosmob Technologies</b>, Ahmedabad. I build and run the
+        infrastructure behind a production <b>UCaaS / VoIP platform</b>: Kubernetes, AWS EKS, OpenTofu,
+        Helm, and the networking and observability around them.</p>
+      <div class="cta">
+        <a class="btn primary" href="resume.html">View resume</a>
+        <a class="btn" href="https://github.com/vishalk17">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/vishal-kapadi/">LinkedIn</a>
+        <a class="btn" href="mailto:vishalkapadi1704@gmail.com">Email</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b class="exp-years">3+ yrs</b><span>DevOps experience</span></div>
+        <div class="stat"><b>650+</b><span>commits to platform Helm charts</span></div>
+        <div class="stat"><b>22</b><span>OpenTofu modules on AWS</span></div>
+        <div class="stat"><b>~38</b><span>Helm charts maintained</span></div>
+      </div>
+    </header>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="job-head">
+          <div><h3>Sr. DevOps Engineer · Ecosmob Technologies</h3>
+            <span class="muted">Ahmedabad, Gujarat</span></div>
+          <span class="muted">Jun 2023 – Present · <span class="exp-text">3 yrs</span></span>
+        </div>
+        <ul>
+          <li>Leading the move of a production UCaaS / VoIP platform from on-prem MicroK8s to <b>private AWS EKS</b> (dev environment running, prod in progress).</li>
+          <li>Main author of the AWS infrastructure repo: <b>22 OpenTofu modules</b> covering VPC, EKS, RDS, VPN, IAM, Route 53 and S3, with separate common, dev and prod environments.</li>
+          <li>Main author of the platform Helm repo: <b>650+ commits</b> across ~38 charts for Kamailio, FreeSWITCH, RTPEngine, Kafka, MongoDB, MariaDB and the platform's apps.</li>
+          <li>Built site-to-site VPN from AWS to on-prem pfSense firewalls, moved it from static routes to <b>BGP</b>, and wrote the cost analysis and outage RCA.</li>
+          <li>Moved 43 IAM resources into a shared stack with <code>import</code>/<code>moved</code> blocks, without deleting or recreating any.</li>
+          <li>Automated MicroK8s cluster nodes, Nagios/NRPE monitoring and Kamailio edge-proxy setup with <b>Ansible</b>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Highlights</h2>
+      <div class="grid">
+        <div class="card"><h3>Kafka: Bitnami → Strimzi</h3>
+          <p>Sized the new cluster from 21 days of Prometheus peak data. Topics use replication factor 3 with min in-sync replicas 2, with full metrics and alerting and a 7-phase prod migration plan.</p>
+          <span class="tag">strimzi</span><span class="tag">kafka</span></div>
+        <div class="card"><h3>Transcription bottleneck fix</h3>
+          <p>Prod voicemail transcription was stuck at about 70 per hour because every stage ran one at a time. Increased partitions from 1 to 4 and replicas from 2 to 4, and fixed a whisper.cpp crash under concurrent requests. Lag stayed at 0 under load test.</p>
+          <span class="tag">kafka</span><span class="tag">go</span></div>
+        <div class="card"><h3>Observability on EKS</h3>
+          <p>Loki on S3 through IRSA, with Grafana Alloy replacing Promtail. kube-prometheus-stack with 21-day retention and Alertmanager email through SES.</p>
+          <span class="tag">loki</span><span class="tag">prometheus</span></div>
+        <div class="card"><h3>Secrets and DNS</h3>
+          <p>Replaced the Secrets Store CSI driver with External Secrets Operator. Wrote a secret-sync module that copies Secrets Manager values onto EC2 hosts with SSM and systemd. ExternalDNS updates Route 53 automatically.</p>
+          <span class="tag">eso</span><span class="tag">irsa</span></div>
+        <div class="card"><h3>SIP edge on NLB</h3>
+          <p>Kamailio behind public and internal NLBs that keep the caller's real IP over UDP, TCP and TLS. Wildcard TLS certificates come from cert-manager.</p>
+          <span class="tag">kamailio</span><span class="tag">nlb</span></div>
+        <div class="card"><h3>Incident response</h3>
+          <p>Recovered a MongoDB crash loop caused by expired certificates and verified 344k documents. Also fixed stale CephFS mounts, a Kafka partition stalled by SMTP, and a BGP VPN outage, each with a written RCA.</p>
+          <span class="tag">rca</span><span class="tag">sre</span></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Open-source projects</h2>
+      <div class="grid">
+        <a class="card" href="https://github.com/vishalk17/k8s-voip-stack-kamailio-freeswitch-rtpengine"><h3>k8s-voip-stack</h3>
+          <p>Kamailio, FreeSWITCH and RTPEngine running on Kubernetes.</p><span class="tag">kubernetes</span><span class="tag">voip</span></a>
+        <a class="card" href="https://github.com/vishalk17/mcp-casdoor"><h3>mcp-casdoor</h3>
+          <p>MCP server in Go with Casdoor OIDC authentication.</p><span class="tag">go</span><span class="tag">mcp</span></a>
+        <a class="card" href="https://github.com/vishalk17/envoy-Api-gateway-exAuth-OIDC-securityPolicy"><h3>Envoy Gateway OIDC</h3>
+          <p>Gateway API with external auth and an OIDC SecurityPolicy.</p><span class="tag">envoy</span><span class="tag">oidc</span></a>
+        <a class="card" href="https://github.com/vishalk17/observability-stack-kubernetes"><h3>observability-stack-kubernetes</h3>
+          <p>Prometheus, Grafana and a logging stack on Kubernetes.</p><span class="tag">prometheus</span></a>
+        <a class="card" href="https://github.com/vishalk17/terraform-project"><h3>terraform-project</h3>
+          <p>AWS infrastructure built with Terraform.</p><span class="tag">terraform</span><span class="tag">aws</span></a>
+        <a class="card" href="https://github.com/vishalk17/mariadb-galera-cluster-docker"><h3>mariadb-galera-cluster-docker</h3>
+          <p>MariaDB Galera cluster with Docker.</p><span class="tag">mariadb</span></a>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="card"><h3>Cloud</h3><div class="chips">
+          <span class="chip">AWS EKS</span><span class="chip">VPC</span><span class="chip">S2S / Client VPN</span><span class="chip">BGP</span>
+          <span class="chip">RDS</span><span class="chip">DocumentDB</span><span class="chip">IAM / IRSA</span><span class="chip">Route 53</span>
+          <span class="chip">Secrets Manager</span><span class="chip">SSM</span><span class="chip">NLB / ALB</span><span class="chip">S3 / EFS</span></div></div>
+        <div class="card"><h3>Kubernetes</h3><div class="chips">
+          <span class="chip">Helm</span><span class="chip">MicroK8s</span><span class="chip">Gateway API</span><span class="chip">Envoy Gateway</span>
+          <span class="chip">cert-manager</span><span class="chip">External Secrets</span><span class="chip">ExternalDNS</span><span class="chip">Strimzi</span>
+          <span class="chip">Rook-Ceph</span><span class="chip">MetalLB</span><span class="chip">Sealed Secrets</span></div></div>
+        <div class="card"><h3>IaC and CI/CD</h3><div class="chips">
+          <span class="chip">OpenTofu</span><span class="chip">Terraform</span><span class="chip">Ansible</span><span class="chip">GitHub Actions</span>
+          <span class="chip">Jenkins</span><span class="chip">Docker</span><span class="chip">SonarQube</span></div></div>
+        <div class="card"><h3>Observability</h3><div class="chips">
+          <span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Loki</span><span class="chip">Alloy</span>
+          <span class="chip">Alertmanager</span><span class="chip">Nagios / NRPE</span><span class="chip">EFK</span></div></div>
+        <div class="card"><h3>VoIP</h3><div class="chips">
+          <span class="chip">Kamailio</span><span class="chip">FreeSWITCH</span><span class="chip">RTPEngine</span><span class="chip">VoIPmonitor</span>
+          <span class="chip">SIPp</span><span class="chip">sngrp</span></div></div>
+        <div class="card"><h3>Data and languages</h3><div class="chips">
+          <span class="chip">Kafka</span><span class="chip">MongoDB</span><span class="chip">MariaDB Galera</span><span class="chip">MySQL</span>
+          <span class="chip">Go</span><span class="chip">Bash</span><span class="chip">Python</span><span class="chip">Linux</span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      Vishal Kapadi · Ahmedabad, Gujarat, India ·
+      <a href="mailto:vishalkapadi1704@gmail.com">vishalkapadi1704@gmail.com</a> ·
+      <a href="https://github.com/vishalk17">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/vishal-kapadi/">LinkedIn</a> ·
+      <a href="https://www.youtube.com/@vishalk17">YouTube</a>
+    </div>
+  </footer>
+
+  <script src="experience.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vishal Kapadi · Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --text: #16181d; --muted: #555c68; --line: #d9dde3; --accent: #1d4ed8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eef0f3; color: var(--text); font: 13.5px/1.5 Inter, system-ui, sans-serif; }
+    .bar { max-width: 820px; margin: 16px auto 0; padding: 0 16px; display: flex; gap: 8px; justify-content: flex-end; }
+    .bar a, .bar button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+                          background: #fff; color: var(--text); cursor: pointer; text-decoration: none; }
+    .bar button { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .page { max-width: 820px; margin: 16px auto 32px; background: #fff; padding: 40px 48px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    @media (max-width: 600px) { .page { padding: 24px 16px; } }
+    h1 { font-size: 28px; margin: 0; letter-spacing: -0.01em; }
+    .title { color: var(--accent); font-weight: 600; font-size: 15px; margin: 2px 0 8px; }
+    .contact { color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+    .contact a { color: var(--muted); text-decoration: none; }
+    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent);
+         border-bottom: 1px solid var(--line); padding-bottom: 4px; margin: 22px 0 10px; }
+    p { margin: 0 0 6px; }
+    .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+    .row b { font-size: 14.5px; }
+    .sub { color: var(--muted); }
+    ul { margin: 6px 0 0; padding-left: 18px; }
+    li { margin: 3px 0; }
+    .skills { display: grid; grid-template-columns: 150px 1fr; gap: 3px 12px; }
+    .skills dt { font-weight: 600; }
+    .skills dd { margin: 0; }
+    @media (max-width: 600px) { .skills { grid-template-columns: 1fr; } .skills dd { margin-bottom: 6px; } }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; font-size: 12px; }
+      .bar { display: none; }
+      .page { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="index.html">← Portfolio</a>
+    <button onclick="window.print()">Download PDF</button>
+  </div>
+
+  <main class="page">
+    <h1>Vishal Kapadi</h1>
+    <div class="title">Senior DevOps Engineer</div>
+    <div class="contact">
+      <span>Ahmedabad, Gujarat, India</span>
+      <a href="tel:+917507267198">+91-7507267198</a>
+      <a href="mailto:vishalkapadi1704@gmail.com">vishalkapadi1704@gmail.com</a>
+      <a href="https://www.linkedin.com/in/vishal-kapadi/">linkedin.com/in/vishal-kapadi</a>
+      <a href="https://github.com/vishalk17">github.com/vishalk17</a>
+      <a href="https://vishalk17.github.io">vishalk17.github.io</a>
+    </div>
+
+    <h2>Summary</h2>
+    <p>Senior DevOps Engineer with <span class="exp-text">3 yrs 4 mos</span> of experience running a production
+      UCaaS / VoIP platform on Kubernetes. Currently leading its migration from on-prem MicroK8s to private
+      AWS EKS, and writing the infrastructure as code (OpenTofu), Helm charts, networking (site-to-site VPN with BGP)
+      and observability for it. Comfortable with SIP/RTP workloads such as Kamailio, FreeSWITCH and RTPEngine.</p>
+
+    <h2>Experience</h2>
+    <div class="row"><b>Sr. DevOps Engineer · Ecosmob Technologies</b><span class="sub">Jun 2023 – Present · Ahmedabad</span></div>
+    <ul>
+      <li>Leading the migration of a production UCaaS / VoIP platform from on-prem MicroK8s to <b>private AWS EKS</b>. Dev runs on EKS; prod is in progress.</li>
+      <li>Main author of the AWS IaC repository: <b>22 OpenTofu modules</b> (VPC, EKS, managed nodes, RDS, DocumentDB, VPN, IAM, Route 53, S3, Network Firewall) across common, dev and prod stacks, with 230+ commits.</li>
+      <li>Main author of the platform Helm repository: <b>650+ commits</b> across ~38 charts covering Kamailio (SBC, edge proxy, presence), FreeSWITCH, RTPEngine, Kafka, MongoDB, MariaDB and the platform's applications.</li>
+      <li>Built site-to-site VPN from AWS to on-prem pfSense firewalls and moved it from static routes to <b>BGP</b> in dev and prod. Wrote the VGW vs TGW cost analysis and the RCA for a tunnel and BGP outage.</li>
+      <li>Moved <b>43 IAM resources</b> into an account-wide shared stack with <code>import</code>/<code>moved</code> blocks, without deleting or recreating any.</li>
+      <li>Moved Kafka from Bitnami to <b>Strimzi KRaft</b>. Sized it from 21 days of Prometheus peak data, created replicated topic resources, set up metrics and alerts, and wrote a 7-phase prod migration plan.</li>
+      <li>Removed a prod voicemail-transcription bottleneck of about 70 per hour by scaling Kafka partitions (1 to 4) and consumers (2 to 4) and fixing a whisper.cpp crash under concurrent requests. Lag stayed at 0 under load test.</li>
+      <li>Set up EKS observability: Loki on S3 (IRSA), Grafana Alloy, kube-prometheus-stack with 21-day retention, and Alertmanager email through SES.</li>
+      <li>Replaced the Secrets Store CSI driver with <b>External Secrets Operator</b>, and built a secret-sync module that copies AWS Secrets Manager values onto EC2 hosts using SSM and systemd.</li>
+      <li>Exposed Kamailio through public and internal NLBs that keep the caller's real IP. Automated TLS with cert-manager and DNS with ExternalDNS and Route 53.</li>
+      <li>Handled incidents end to end with written RCAs:
+        <ul>
+          <li>MongoDB crash loop from expired certificates; restored and verified 344k documents.</li>
+          <li>Stale CephFS mounts after a storage cluster problem.</li>
+          <li>A Kafka partition stalled by an SMTP send with no timeout.</li>
+          <li>Database connection exhaustion on the edge proxy.</li>
+        </ul></li>
+      <li>Automated MicroK8s cluster nodes, Nagios/NRPE monitoring and Kamailio edge-proxy installs with <b>Ansible</b>. Containerized VoIPmonitor with GitHub Actions CI.</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Cloud (AWS)</dt><dd>EKS, VPC, Site-to-Site & Client VPN, BGP, RDS, DocumentDB, IAM/IRSA, Route 53, Secrets Manager, SSM, NLB/ALB, S3, EFS, SES</dd>
+      <dt>Kubernetes</dt><dd>Helm, MicroK8s, Gateway API / Envoy Gateway, cert-manager, External Secrets, ExternalDNS, Strimzi, Rook-Ceph, MetalLB, Sealed Secrets</dd>
+      <dt>IaC & CI/CD</dt><dd>OpenTofu, Terraform, Ansible, GitHub Actions, Jenkins, Docker, SonarQube</dd>
+      <dt>Observability</dt><dd>Prometheus, Grafana, Loki, Alloy, Alertmanager, Nagios/NRPE, EFK</dd>
+      <dt>VoIP</dt><dd>Kamailio, FreeSWITCH, RTPEngine, VoIPmonitor, SIPp, sngrp</dd>
+      <dt>Data & languages</dt><dd>Kafka, MongoDB, MariaDB Galera, MySQL · Go, Bash, Python · Linux</dd>
+    </dl>
+
+    <h2>Projects</h2>
+    <ul>
+      <li><b>k8s-voip-stack</b>: Kamailio, FreeSWITCH and RTPEngine running on Kubernetes.</li>
+      <li><b>mcp-casdoor</b>: MCP server in Go with Casdoor OIDC authentication.</li>
+      <li><b>Envoy Gateway OIDC</b>: Gateway API with external auth and an OIDC SecurityPolicy.</li>
+      <li><b>Android porting (2018–2022)</b>: kernels, device trees and TWRP recovery for several MediaTek and Qualcomm phones.</li>
+    </ul>
+
+    <h2>Education</h2>
+    <div class="row"><b>Bachelor of Engineering (B.E.)</b></div>
+  </main>
+
+  <script src="experience.js"></script>
+</body>
+</html>
