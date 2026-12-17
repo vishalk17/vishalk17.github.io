@@ -85,6 +85,7 @@
 
     .role-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
     .role-row b { font-size: 15.5px; letter-spacing: -0.01em; }
+    .roles { margin-top: 6px; font-size: .95em; }
     .when {
       font: 500 12px/1 "JetBrains Mono", monospace; color: var(--muted);
       padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line-2);
@@ -120,7 +121,7 @@
       }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       @page { size: A4; margin: 10mm 12mm; }
-      body { background: #fff; font-size: 10.4px; line-height: 1.32; }
+      body { background: #fff; font-size: 11.8px; line-height: 1.38; }
       .bar { display: none; }
       .page { margin: 0; padding: 0; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
       .top { display: block; padding-bottom: 10px; border-bottom: 2px solid transparent;
@@ -128,6 +129,7 @@
       h1 { font-size: 24px; margin-bottom: 2px; letter-spacing: 0; word-spacing: .08em; }
       .title { font-size: 12.5px; }
       .contact { display: flex; flex-wrap: wrap; gap: 2px 12px; text-align: left; margin-top: 6px; font-size: 10px; }
+      .contact a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, #fff); text-underline-offset: 2px; }
       h2 { margin: 10px 0 5px; break-after: avoid; }
       h3 { margin: 6px 0 2px; font-size: 11.2px; break-after: avoid; }
       .role-row b { font-size: 13px; }
@@ -169,51 +171,45 @@
     </div>
 
     <h2>Summary</h2>
-    <p>Senior DevOps Engineer with <b class="exp-decimal-text">3.5+</b> years of experience owning the infrastructure for a production
-      UCaaS / VoIP service: SIP signalling, media, messaging and data tiers running on Kubernetes. Leading the platform's migration from self-managed
-      on-prem Kubernetes to private Amazon EKS, covering the AWS foundation as code, hybrid networking with BGP,
-      the Helm platform, secrets and observability. Responsible for production incidents from diagnosis through RCA.</p>
+    <p>Senior DevOps Engineer with <b class="exp-decimal-text">3.5+</b> years running the infrastructure of a production UCaaS / VoIP
+      platform on Kubernetes. Leading its migration from on-prem Kubernetes to private Amazon EKS: AWS foundation as code, hybrid networking,
+      Helm platform, security and observability. Own production incidents from diagnosis to RCA.</p>
 
     <h2>Experience</h2>
-    <div class="role-row"><b>Senior DevOps Engineer · Ecosmob Technologies</b><span class="when">Jun 2023 – Present · Ahmedabad</span></div>
+    <div class="role-row"><b>Ecosmob Technologies · Ahmedabad</b><span class="when">Jun 2023 – Present</span></div>
+    <p class="roles"><b>Senior DevOps Engineer</b> (Nov 2026 – Present) · <b>DevOps Engineer</b> (Jun 2023 – Nov 2026)<br>
+      Promoted to Senior for outstanding performance, delivery and the value brought to the client.</p>
 
     <h3>Cloud migration and AWS foundation</h3>
     <ul>
-      <li>Architected and leading the migration of a production UCaaS / VoIP platform from on-prem Kubernetes to <b>private Amazon EKS</b>. The dev environment runs on EKS and the production cutover is in progress.</li>
-      <li>Designed the AWS foundation in <b>OpenTofu</b>: 22 reusable modules (VPC, EKS, managed node groups, RDS, DocumentDB, VPN, IAM, Route 53, Network Firewall). Dev and prod are isolated, with a shared account-level stack and plan-time preconditions that block unsafe changes.</li>
-      <li>Built <b>hybrid connectivity</b>: site-to-site IPsec VPN with BGP to on-prem pfSense firewalls (both sides configured), and Client VPN. Added AWS Network Firewall inline on the internet edge and a WAF module for the web and REST APIs. Led the RCA and fixes for a <span style="white-space:nowrap">tunnel-endpoint</span> replacement that caused a BGP outage.</li>
+      <li>Architecting and leading the migration of a production VoIP platform to <b>private Amazon EKS</b>; dev runs on EKS, production cutover in progress.</li>
+      <li>Designed the AWS foundation in <b>OpenTofu</b>: 22 reusable modules (VPC, EKS, RDS, DocumentDB, VPN, IAM, Network Firewall), isolated dev and prod, plan-time checks that block unsafe changes.</li>
+      <li>Built <b>hybrid connectivity</b>: site-to-site IPsec VPN with BGP, configured on both AWS and the on-prem pfSense firewalls, plus Client VPN. Led the RCA for a BGP outage.</li>
+      <li>Secured the edge: <b>AWS Network Firewall</b> inline for internet traffic, and a <b>WAF</b> module for the web and REST APIs.</li>
     </ul>
 
     <h3>Kubernetes platform</h3>
     <ul>
-      <li>Own the platform's <b>Helm chart library (~38 charts)</b>, with each chart deployable to both on-prem and EKS through environment overlays. It covers Kamailio (SBC, edge proxy, presence), FreeSWITCH, RTPEngine, Kafka, MongoDB, MariaDB and internal services.</li>
-      <li>Brought up <b>Strimzi Kafka (KRaft)</b> to replace the legacy Kafka deployment. Sized capacity from 21 days of production peaks, set RF3 / <span style="white-space:nowrap">min-ISR 2</span>, and added operator-managed topics, full metrics and alerting, and a phased production cutover plan.</li>
-      <li>Ran the <b>SIP edge on EKS</b>: traced trunk failures to pod-initiated SIP leaving over the site-to-site VPN with the pod's IP while the carrier allowed only the NLB's fixed IP, and moved SIP and RTP services to hostNetwork on fixed-IP nodes with Elastic IPs. Automated certificates with cert-manager and DNS with ExternalDNS and Route 53.</li>
-      <li>Set up <b>secrets management</b> with External Secrets Operator, AWS Secrets Manager and least-privilege IRSA, replacing the CSI driver. EC2 hosts receive secrets through SSM.</li>
-      <li>Set up <b>GitOps continuous deployment</b> with ArgoCD to the EKS dev environment, with a shared GitHub Actions workflow that bumps each service's image tag.</li>
-      <li><b>Hardened container images</b> for 4 core services: Debian 13, non-root with a shared uid/gid, all Linux capabilities dropped. HIGH/CRITICAL OS vulnerabilities fell from 1,238 to 0 on one image; sizes dropped 66% and 52%. Validated with 252 cron runs across 60 jobs.</li>
+      <li>Own the <b>Helm chart library (~38 charts)</b>, each deployable to on-prem and EKS: Kamailio, FreeSWITCH, RTPEngine, Kafka, MongoDB and internal services.</li>
+      <li>Moved <b>SIP and RTP to EKS</b>: root-caused trunk failures (carrier allowed only the load balancer IP, pod traffic left with its own IP) and moved them to fixed-IP host networking.</li>
+      <li>Brought up <b>Strimzi Kafka</b> to replace the legacy deployment, sized from 21 days of production peaks, with metrics, alerting and a phased cutover plan.</li>
+      <li><b>Hardened container images</b> for 4 core services (Debian 13, non-root, all capabilities dropped): HIGH/CRITICAL OS vulnerabilities 1,238 → 0; images up to 66% smaller.</li>
+      <li>Set up <b>GitOps</b> with ArgoCD and GitHub Actions, and <b>secrets management</b> with External Secrets, AWS Secrets Manager and least-privilege IRSA.</li>
     </ul>
 
     <h3>Reliability and observability</h3>
     <ul>
-      <li>Cleared a <b>production transcription backlog</b>. Traced it to a serial pipeline capped at about 70 jobs per hour, changed the pipeline to process in parallel, and fixed a concurrency crash in the speech-to-text service. Consumer lag stayed at zero under load.</li>
-      <li>Brought up <b>EKS observability</b> with Prometheus, Alertmanager, Grafana, Loki on S3 and Grafana Alloy (IRSA-scoped access); configured 36 alert rules across pods, nodes, storage, the monitoring stack and ExternalDNS, routed to email, Microsoft Teams and Google Chat.</li>
-      <li>Led incident response and RCAs for:
-        <ul>
-          <li>A MongoDB outage caused by expired operator-managed TLS certificates. Restored the service and verified data integrity.</li>
-          <li>CephFS mounts going stale after MDS client blocklisting.</li>
-          <li>A Kafka partition frozen for 1h20m by an SMTP send with no session timeout.</li>
-          <li>A Strimzi Cruise Control crash loop caused by CPU throttling (68% throttled; fixed by right-sizing limits).</li>
-          <li>SIP edge crash loops: DB connection exhaustion (RDS max_connections 152 → 300) and an exec probe throttled by a 50m CPU limit, killed mid-call (SIGPIPE).</li>
-          <li>Ceph → EFS move: wrong file uid/gid/mode had broken shared files on Ceph, so for EFS enforced permissions at two layers: access points with a fixed uid/gid and 2770 root, and non-root images on the VMs' uid/gid with umask 0007.</li>
-        </ul></li>
-      <li>Automated on-prem Kubernetes nodes, Nagios/NRPE monitoring and SIP edge provisioning with <b>Ansible</b>. Built container CI pipelines with GitHub Actions, publishing to GHCR.</li>
+      <li>Cleared a <b>production transcription backlog</b>: replaced a serial pipeline capped at ~70 jobs/hour with parallel processing; lag stayed at zero under load.</li>
+      <li>Brought up <b>EKS observability</b> (Prometheus, Grafana, Loki, Alloy) with 36 alert rules routed to email, Teams and Google Chat.</li>
+      <li>Led <b>incident RCAs</b>: MongoDB outage from expired TLS certificates; Kafka partition frozen 1h20m by an SMTP call; crash loops from CPU throttling and database connection limits; stale CephFS mounts.</li>
+      <li>Prevented file permission breakage in the <b>Ceph → EFS</b> move by enforcing ownership at two layers: EFS access points and non-root images.</li>
+      <li>Automated on-prem nodes, monitoring and SIP edge provisioning with <b>Ansible</b>.</li>
     </ul>
 
     <h2>Skills</h2>
     <dl class="skills">
       <dt>AWS</dt><dd>EKS, VPC, Site-to-Site VPN with BGP, Client VPN, RDS, DocumentDB, IAM/IRSA, Route 53, Secrets Manager, SSM, NLB/ALB, WAF, Network Firewall, S3, EFS</dd>
-      <dt>Kubernetes</dt><dd>EKS, MicroK8s, Helm, Gateway API / Envoy Gateway, Strimzi, Percona MongoDB Operator, cert-manager, External Secrets, ExternalDNS, Rook-Ceph</dd>
+      <dt>Kubernetes</dt><dd>EKS, MicroK8s, Helm, Gateway API / Envoy Gateway, Strimzi, Percona MongoDB Operator, <span style="white-space:nowrap">cert-manager</span>, External Secrets, ExternalDNS, Rook-Ceph</dd>
       <dt>IaC &amp; CI/CD</dt><dd>OpenTofu / Terraform, Ansible, ArgoCD (GitOps), GitHub Actions, Jenkins, Docker, Trivy</dd>
       <dt>Observability</dt><dd>Prometheus, Alertmanager, Grafana, Loki, Alloy, Nagios</dd>
       <dt>Real-time / VoIP</dt><dd>Kamailio, FreeSWITCH, RTPEngine, SIP/RTP troubleshooting (VoIPmonitor, sngrp, SIPp)</dd>
@@ -222,11 +218,11 @@
 
     <h2>Open Source</h2>
     <ul>
-      <li><b>Casdoor</b> (open-source IAM / SSO server, 15k GitHub stars): found and fixed a bug in the official Helm chart where the HPA memory metric was missing <code>target.type</code>, which blocked install and upgrade with autoscaling enabled. Merged upstream (#5956).</li>
+      <li><b>Casdoor</b> (open-source IAM / SSO server, 15k GitHub stars): fixed a bug in the official Helm chart where the HPA memory metric lacked <code>target.type</code>, blocking installs with autoscaling enabled. Merged upstream (#5956).</li>
     </ul>
 
     <h2>Education</h2>
-    <div class="role-row"><b>Bachelor of Engineering (B.E.)</b></div>
+    <div class="role-row"><b>B.E. Mechanical Engineering · Savitribai Phule Pune University</b><span class="when">2017</span></div>
   </main>
 
   <script src="experience.js"></script>
