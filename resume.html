@@ -202,7 +202,7 @@
           <li>A Kafka partition frozen for 1h20m by an SMTP send with no session timeout.</li>
           <li>A Strimzi Cruise Control crash loop caused by CPU throttling (68% throttled; fixed by right-sizing limits).</li>
           <li>Database connection exhaustion on the SIP edge.</li>
-          <li>Shared EFS files not matching the VMs' owner and modes: proved access points replace the owner but keep modes, and containers used umask 0022; fixed with non-root images on the VMs' uid/gid and umask 0007.</li>
+          <li>Ceph → EFS move: wrong file uid/gid/mode had broken shared files on Ceph, so for EFS reviewed every container, proved access points replace the owner but keep modes, found umask 0022 vs 0007, and set non-root images on the VMs' uid/gid with umask 0007 upfront.</li>
         </ul></li>
       <li>Automated on-prem Kubernetes nodes, Nagios/NRPE monitoring and SIP edge provisioning with <b>Ansible</b>. Built container CI pipelines with GitHub Actions, publishing to GHCR.</li>
     </ul>
