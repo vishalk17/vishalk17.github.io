@@ -119,7 +119,7 @@
         --line: #e5e7eb; --line-2: #d1d5db; --accent: #1d4ed8;
       }
       @page { size: A4; margin: 10mm 12mm; }
-      body { background: #fff; font-size: 10.4px; line-height: 1.38; }
+      body { background: #fff; font-size: 10.4px; line-height: 1.34; }
       .bar { display: none; }
       .page { margin: 0; padding: 0; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
       .top { display: block; padding-bottom: 10px; }
@@ -178,7 +178,7 @@
     <ul>
       <li>Architected and leading the migration of a production UCaaS / VoIP platform from on-prem Kubernetes to <b>private Amazon EKS</b>. The dev environment runs on EKS and the production cutover is in progress.</li>
       <li>Designed the AWS foundation in <b>OpenTofu</b>: 22 reusable modules (VPC, EKS, managed node groups, RDS, DocumentDB, VPN, IAM, Route 53, Network Firewall). Dev and prod are isolated, with a shared account-level stack and plan-time preconditions that block unsafe changes.</li>
-      <li>Built <b>hybrid connectivity</b>: site-to-site IPsec VPN with BGP dynamic routing to on-prem firewalls, and Client VPN for engineers. Led the RCA and fixes for a tunnel-endpoint replacement that caused a BGP outage.</li>
+      <li>Built <b>hybrid connectivity</b>: site-to-site IPsec VPN with BGP to on-prem pfSense firewalls (both sides configured), and Client VPN. Added AWS Network Firewall inline on the internet edge and a WAF module for the web and REST APIs. Led the RCA and fixes for a tunnel-endpoint replacement that caused a BGP outage.</li>
     </ul>
 
     <h3>Kubernetes platform</h3>
@@ -201,7 +201,7 @@
           <li>CephFS mounts going stale after MDS client blocklisting.</li>
           <li>A Kafka partition frozen for 1h20m by an SMTP send with no session timeout.</li>
           <li>A Strimzi Cruise Control crash loop caused by CPU throttling (68% throttled; fixed by right-sizing limits).</li>
-          <li>Database connection exhaustion on the SIP edge.</li>
+          <li>SIP edge crash loops: DB connection exhaustion (RDS max_connections 152 → 300) and an exec probe throttled by a 50m CPU limit, killed mid-call (SIGPIPE).</li>
           <li>Ceph → EFS move: wrong file uid/gid/mode had broken shared files on Ceph, so for EFS enforced permissions at two layers: access points with a fixed uid/gid and 2770 root, and non-root images on the VMs' uid/gid with umask 0007.</li>
         </ul></li>
       <li>Automated on-prem Kubernetes nodes, Nagios/NRPE monitoring and SIP edge provisioning with <b>Ansible</b>. Built container CI pipelines with GitHub Actions, publishing to GHCR.</li>
@@ -209,7 +209,7 @@
 
     <h2>Skills</h2>
     <dl class="skills">
-      <dt>AWS</dt><dd>EKS, VPC, Site-to-Site VPN with BGP, Client VPN, RDS, DocumentDB, IAM/IRSA, Route 53, Secrets Manager, SSM, NLB/ALB, S3, EFS</dd>
+      <dt>AWS</dt><dd>EKS, VPC, Site-to-Site VPN with BGP, Client VPN, RDS, DocumentDB, IAM/IRSA, Route 53, Secrets Manager, SSM, NLB/ALB, WAF, Network Firewall, S3, EFS</dd>
       <dt>Kubernetes</dt><dd>EKS, MicroK8s, Helm, Gateway API / Envoy Gateway, Strimzi, Percona MongoDB Operator, cert-manager, External Secrets, ExternalDNS, Rook-Ceph</dd>
       <dt>IaC &amp; CI/CD</dt><dd>OpenTofu / Terraform, Ansible, ArgoCD (GitOps), GitHub Actions, Jenkins, Docker, Trivy</dd>
       <dt>Observability</dt><dd>Prometheus, Alertmanager, Grafana, Loki, Alloy, Nagios</dd>
