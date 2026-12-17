@@ -188,7 +188,7 @@
 
     <h3>Cloud migration and AWS foundation</h3>
     <ul>
-      <li>Architecting and leading the migration of a production VoIP platform to <b>private Amazon EKS</b>; dev runs on EKS, production cutover in progress.</li>
+      <li>Architecting and leading the move to <b>private Amazon EKS</b>; dev runs on EKS, production cutover in progress.</li>
       <li>Designed the AWS foundation in <b>OpenTofu</b>: 22 reusable modules (VPC, EKS, RDS, DocumentDB, VPN, IAM, Network Firewall), isolated dev and prod, plan-time checks that block unsafe changes.</li>
       <li>Built <b>hybrid connectivity</b>: site-to-site IPsec VPN with BGP, configured on both AWS and the on-prem pfSense firewalls, plus Client VPN. Led the RCA for a BGP outage.</li>
       <li>Secured the edge: <b>AWS Network Firewall</b> inline for internet traffic, and a <b>WAF</b> module for the web and REST APIs.</li>
@@ -198,9 +198,10 @@
     <ul>
       <li>Own the <b>Helm chart library (~38 charts)</b>, each deployable to on-prem and EKS: Kamailio, FreeSWITCH, RTPEngine, Kafka, MongoDB and internal services.</li>
       <li>Moved <b>SIP and RTP to EKS</b>: root-caused trunk failures (carrier allowed only the load balancer IP, pod traffic left with its own IP) and moved them to fixed-IP host networking.</li>
-      <li>Brought up <b>Strimzi Kafka</b> to replace the legacy deployment, sized from 21 days of production peaks, with metrics, alerting and a phased cutover plan.</li>
+      <li>Brought up <b>Strimzi Kafka</b> to replace the legacy deployment, sized from 21 days of production peaks.</li>
       <li><b>Hardened container images</b> for 4 core services (Debian 13, non-root, all capabilities dropped): HIGH/CRITICAL OS vulnerabilities 1,238 → 0; images up to 66% smaller.</li>
-      <li>Set up <b>GitOps</b> with ArgoCD and GitHub Actions, <b>secrets management</b> with External Secrets and least-privilege IRSA, and <b>Casdoor SSO</b> with JWT-protected APIs at Envoy Gateway.</li>
+      <li>Built <b>CI/CD</b>: GitHub Actions image builds with Trivy security scans (build time 3m34s → 2m17s), and GitOps deployment with ArgoCD, where each build bumps the service's image tag in Git.</li>
+      <li>Set up <b>secrets management</b> with External Secrets and least-privilege IRSA, and <b>Casdoor SSO</b> with JWT-protected APIs at Envoy Gateway.</li>
     </ul>
 
     <h3>Reliability and observability</h3>
