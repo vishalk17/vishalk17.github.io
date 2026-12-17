@@ -12,7 +12,7 @@
     // Same theme as the portfolio: saved choice, else the OS setting
     (function () {
       var t = localStorage.getItem("theme");
-      if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      if (!t) t = "dark";
       document.documentElement.dataset.theme = t;
     })();
   </script>
