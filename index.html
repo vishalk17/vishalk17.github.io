@@ -466,7 +466,12 @@
           <h3>One alert pipeline, three channels</h3>
           <p>Alertmanager routing to email, Microsoft Teams and Google Chat with matching custom notification cards. Moved the observability UIs to HTTPS on Envoy Gateway with cert-manager certificates.</p>
           <div class="tags"><span class="tag">alerting</span><span class="tag">prometheus</span></div></div>
-        <div class="card wide reveal">
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2z"/><path d="M12 10v6M9 13h6"/></svg></div>
+          <h3>Shared storage permissions RCA</h3>
+          <p>Files written on EKS didn't match the VMs' ownership and modes, and EFS was blamed for stripping them. Audited the VMs and the 13 pods on EFS and proved with test matrices that access points replace the owner with one enforced uid/gid but keep modes; the real gap was the containers' default umask 0022 versus 0007 on the VMs. Fixed with non-root images on the VMs' uid/gid and umask 0007 in all four services, so new files match the VMs (660 / 2770).</p>
+          <div class="tags"><span class="tag">efs</span><span class="tag">rca</span><span class="tag">security</span></div></div>
+        <div class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <h3>Incident response</h3>
           <p>Led RCAs for a MongoDB outage caused by expired operator TLS certificates (data integrity verified), stale CephFS mounts after MDS blocklisting, a Kafka partition frozen for 1h20m by an SMTP send with no session timeout, and a Strimzi Cruise Control crash loop from CPU throttling (68% throttled, 9% after right-sizing).</p>
