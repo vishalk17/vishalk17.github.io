@@ -209,7 +209,7 @@
     <ul>
       <li>Cleared a <b>production transcription backlog</b>: replaced a serial pipeline capped at ~70 jobs/hour with parallel processing; lag stayed at zero under load.</li>
       <li>Brought up <b>EKS observability</b> (Prometheus, Grafana, Loki, Alloy) with 36 alert rules routed to email, Teams and Google Chat.</li>
-      <li>Led <b>incident RCAs</b>: a server breach (web shell + PwnKit root escalation), reproduced on a cloned VM and fixed by patching polkit; MongoDB outage from expired TLS certificates; Kafka partition frozen 1h20m by an SMTP call; crash loops from CPU throttling and database connection limits; stale CephFS mounts.</li>
+      <li>Led <b>incident RCAs</b>: two breaches, a FreeSWITCH cryptominer worm (CVE-2026-116779) and a PwnKit root escalation, both reproduced and fixed; MongoDB outage from expired TLS certificates; Kafka partition frozen 1h20m by an SMTP call; crash loops from CPU throttling and database connection limits; stale CephFS mounts.</li>
       <li>Prevented file permission breakage in the <b>Ceph → EFS</b> move by enforcing ownership at two layers: EFS access points and non-root images.</li>
       <li>Top contributor to the <b>Ansible</b> codebase (~100 commits): full SIP edge proxy deployment (Kamailio, OpenResty, PHP-FPM, hardening), provisioning of the 10-node on-prem Kubernetes cluster, monitoring agents and automated TLS renewal.</li>
     </ul>

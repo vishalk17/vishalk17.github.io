@@ -553,8 +553,9 @@
         <div class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <h3>Incident response</h3>
-          <div class="result">9 root-caused incidents, from a server breach to SIP</div>
+          <div class="result">10 root-caused incidents, from security breaches to SIP</div>
           <ul class="pts">
+            <li><b>FreeSWITCH compromise:</b> a cryptominer worm in an internet-facing FreeSWITCH pod. Traced it through process ancestry and threat telemetry to <b>CVE-2026-116779</b> (CISA KEV): one unauthenticated SIP MESSAGE runs OS commands. Reproduced it with a harmless proof of concept, blocked the attacker infrastructure and fixed it. <a href="https://github.com/signalwire/freeswitch/security/advisories/GHSA-mg63-h38w-8p9p" target="_blank" rel="noopener">Advisory ↗</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-116779" target="_blank" rel="noopener">CVE ↗</a></li>
             <li><b>Server breach:</b> a production web VM locked out over SSH. From auth and web logs, traced a web shell uploaded through a vulnerable plugin, a disable_functions bypass, a reverse shell and <b>PwnKit (CVE-2021-4034)</b> root escalation; reproduced the full chain on a cloned VM and closed it by patching polkit. <a href="https://github.com/vishalk17/exploits-analysis" target="_blank" rel="noopener">Write-up ↗</a></li>
             <li><b>MongoDB</b> outage from expired operator TLS certificates; data integrity verified.</li>
             <li><b>CephFS</b> mounts gone stale after MDS blocklisting.</li>
