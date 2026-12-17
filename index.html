@@ -465,6 +465,7 @@
           <h3>Container image hardening</h3>
           <div class="result">1,238 → 0 HIGH/CRITICAL OS CVEs · images up to 66% smaller</div>
           <ul class="pts">
+            <li><b>Containerized</b> multiple applications: wrote the Dockerfiles they run from today as pods on EKS and on-prem Kubernetes.</li>
             <li>4 core services rebuilt on Debian 13: non-root with a shared uid/gid, all Linux capabilities dropped, minimal multi-stage builds.</li>
             <li><b>Image 1:</b> HIGH/CRITICAL OS CVEs 1,238 → 0, size 225 → 76 MiB, CI 3m34s → 2m17s.</li>
             <li><b>Image 2:</b> size 512 → 245 MB, CI time down to 3.4 min (from 4.2).</li>
