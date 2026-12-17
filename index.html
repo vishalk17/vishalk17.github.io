@@ -435,7 +435,7 @@
             <h4><i></i>Reliability</h4>
             <ul>
               <li>Cleared a <b>production transcription backlog</b> by changing a serial pipeline to process in parallel and fixing a concurrency crash.</li>
-              <li>Delivered <b>EKS observability</b> with Prometheus, Loki on S3 and Grafana Alloy: 36 alert rules, routed to email, Teams and Google Chat.</li>
+              <li>Delivered the full <b>EKS observability</b> stack (Prometheus, Alertmanager, Grafana, Loki and Grafana Alloy): 36 alert rules, routed to email, Teams and Google Chat.</li>
               <li>Led incident response and RCAs across databases, Kafka, storage and SIP networking.</li>
             </ul>
           </div>
@@ -573,7 +573,7 @@
           <h3>EKS observability &amp; alerting</h3>
           <div class="result">36 alert rules · email, Teams, Google Chat</div>
           <ul class="pts">
-            <li><b>Stack:</b> brought up Prometheus, Alertmanager, Grafana, Loki on S3 and Grafana Alloy on EKS.</li>
+            <li><b>Stack:</b> brought up Prometheus (EBS), Alertmanager, Grafana, Loki (S3) and Grafana Alloy on EKS.</li>
             <li><b>36 alert rules</b> across pods and containers (crash loops, probe failures, restarts, CPU / memory near limit), nodes (not ready, eviction, disk and inode filling up), persistent volumes, the monitoring stack itself and ExternalDNS.</li>
             <li><b>Routing:</b> one Alertmanager pipeline to email, Microsoft Teams and Google Chat.</li>
             <li><b>Notification templates:</b> redesigned the default alerts, which were cluttered and unsorted, into clean, ordered email, Teams and Google Chat cards. Built them from reusable template functions: severity colours, highlighted key values, and one shared subject that names the affected pod, node or volume (the old one came out empty for node and volume alerts).</li>
