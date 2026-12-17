@@ -375,7 +375,7 @@
         <div class="stat"><b class="exp-decimal">3.5+<small>yrs</small></b><span>Platform engineering in production</span></div>
         <div class="stat"><b>~38</b><span>Helm charts, on-prem + EKS</span></div>
         <div class="stat"><b>22</b><span>OpenTofu modules</span></div>
-        <div class="stat"><b>2</b><span>Isolated AWS envs (dev / prod)</span></div>
+        <div class="stat"><b>1,400+</b><span>Commits across ~25 work repos</span></div>
       </div>
     </header>
 
@@ -406,7 +406,7 @@
           <div class="company">
             <span class="logo">E</span>
             <div><h3>Senior DevOps Engineer · Ecosmob Technologies</h3>
-              <div class="meta">Ahmedabad, Gujarat · Joined as DevOps Engineer, promoted to Senior in Nov 2026 for outstanding performance and client impact</div></div>
+              <div class="meta">Ahmedabad, Gujarat · Joined as DevOps Engineer, promoted to Senior in Apr 2026 for outstanding performance and client impact</div></div>
           </div>
           <span class="badge">Jun 2023 – <b>Present</b> · <span class="exp-text">3 yrs 6 mos</span></span>
         </div>
@@ -540,6 +540,16 @@
           </ul>
           <div class="tags"><span class="tag">aws</span><span class="tag">waf</span><span class="tag">security</span></div></div>
         <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg></div>
+          <h3>Identity &amp; API gateway</h3>
+          <div class="result">Casdoor SSO · JWT-protected APIs at Envoy Gateway</div>
+          <ul class="pts">
+            <li><b>Casdoor SSO</b> deployed on-prem, then on EKS, with the database moved from Postgres to MariaDB and a migration guide.</li>
+            <li><b>MCP gateway:</b> every request checked at Envoy Gateway against Casdoor-issued JWTs (JWKS); public OAuth routes let MCP clients register themselves.</li>
+            <li><b>API gateway:</b> Envoy Gateway Gateways and routes for the platform's APIs, with load balancer placement and client-IP preservation.</li>
+          </ul>
+          <div class="tags"><span class="tag">casdoor</span><span class="tag">envoy</span><span class="tag">oauth</span></div></div>
+        <div class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <h3>Incident response</h3>
           <div class="result">8 root-caused incidents, from storage to SIP</div>
@@ -555,15 +565,6 @@
           </ul>
           <div class="tags"><span class="tag">sre</span><span class="tag">rca</span></div></div>
         <div class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3M18 15V6"/><path d="m15 9 3-3 3 3"/></svg></div>
-          <h3>GitOps continuous deployment</h3>
-          <div class="result">Build → image tag in Git → ArgoCD sync</div>
-          <ul class="pts">
-            <li>ArgoCD continuous deployment to the EKS dev environment.</li>
-            <li>Shared GitHub Actions workflow bumps a service's image tag in Git after each build.</li>
-          </ul>
-          <div class="tags"><span class="tag">argocd</span><span class="tag">gitops</span></div></div>
-        <div class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
           <h3>EKS observability &amp; alerting</h3>
           <div class="result">36 alert rules · email, Teams, Google Chat</div>
@@ -574,6 +575,18 @@
             <li>UIs on HTTPS through Envoy Gateway with cert-manager certificates.</li>
           </ul>
           <div class="tags"><span class="tag">alerting</span><span class="tag">prometheus</span></div></div>
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></div>
+          <h3>Automation: Ansible &amp; GitOps</h3>
+          <div class="result">Ansible top contributor (~100 commits) · ArgoCD</div>
+          <ul class="pts">
+            <li><b>SIP edge proxy</b> deployed end to end: Kamailio, OpenResty (LuaJIT), the PHP-FPM web app, memcached, security hardening and logging.</li>
+            <li><b>On-prem Kubernetes:</b> provisioning for the 10-node MicroK8s cluster, with a configurable channel and Sealed Secrets tooling.</li>
+            <li><b>Monitoring on every host:</b> Nagios NRPE with plugins built from source, and node_exporter.</li>
+            <li><b>TLS renewal</b> automated with certbot, including Java keystore updates, plus an emergency manual runbook.</li>
+            <li><b>GitOps:</b> ArgoCD continuous deployment to EKS dev; a shared GitHub Actions workflow bumps each service's image tag in Git after its build.</li>
+          </ul>
+          <div class="tags"><span class="tag">ansible</span><span class="tag">argocd</span><span class="tag">gitops</span></div></div>
       </div>
     </section>
 
