@@ -121,10 +121,21 @@
         --line: #e3e8f0; --line-2: #d3dbe7; --accent: #2563eb; --accent-2: #6d4aff;
       }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      @page { size: A4; margin: 10mm 12mm; }
+      /* Print layout (Download PDF = window.print()):
+         - Must stay ONE A4 page. Measure after any content change: print the PDF,
+           count pages, and keep ~10mm of free space at the bottom; Windows fonts and
+           browser settings wrap slightly differently than headless Chrome.
+         - @page margin 0: Chrome prints its "Headers and footers" (date, title, URL,
+           page number) inside the page margin. With no margin there is no room, so
+           they never appear, even if the option is on. Do not add a margin back here.
+         - The visible white margin comes from .page padding (10mm 12mm) below instead.
+         - line-height 1.32 (was 1.38) gives the ~10mm bottom slack; if new content
+           overflows, trim text before shrinking the font. */
+      @page { size: A4; margin: 0; }
       body { background: #fff; font-size: 11.8px; line-height: 1.32; }
       .bar { display: none; }
-      .page { margin: 0; padding: 0; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
+      /* page margin lives here, not in @page (see above) */
+      .page { margin: 0; padding: 10mm 12mm; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
       .top { display: block; padding-bottom: 10px; border-bottom: 2px solid transparent;
         border-image: linear-gradient(90deg, var(--accent), var(--accent-2)) 1; }
       h1 { font-size: 24px; margin-bottom: 2px; letter-spacing: 0; word-spacing: .08em; }
