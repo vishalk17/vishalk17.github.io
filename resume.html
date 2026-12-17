@@ -112,27 +112,29 @@
       .btn.primary { width: 36px; padding: 0; justify-content: center; }
     }
 
-    /* Print / PDF: always a clean white A4 page, whatever the theme */
+    /* Print / PDF: the light page's design on a white A4 page, whatever the theme */
     @media print {
       :root, [data-theme] {
-        --paper: #fff; --text: #111827; --muted: #374151; --faint: #9ca3af;
-        --line: #e5e7eb; --line-2: #d1d5db; --accent: #1d4ed8;
+        --paper: #fff; --text: #0f172a; --muted: #4b5870; --faint: #8a96aa;
+        --line: #e3e8f0; --line-2: #d3dbe7; --accent: #2563eb; --accent-2: #6d4aff;
       }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       @page { size: A4; margin: 10mm 12mm; }
       body { background: #fff; font-size: 10.4px; line-height: 1.32; }
       .bar { display: none; }
       .page { margin: 0; padding: 0; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
-      .top { display: block; padding-bottom: 10px; }
-      h1 { font-size: 24px; margin-bottom: 2px; }
+      .top { display: block; padding-bottom: 10px; border-bottom: 2px solid transparent;
+        border-image: linear-gradient(90deg, var(--accent), var(--accent-2)) 1; }
+      h1 { font-size: 24px; margin-bottom: 2px; letter-spacing: 0; word-spacing: .08em; }
       .title { font-size: 12.5px; }
-      .contact { display: flex; flex-wrap: wrap; gap: 2px 14px; text-align: left; margin-top: 6px; font-size: 10.8px; }
+      .contact { display: flex; flex-wrap: wrap; gap: 2px 12px; text-align: left; margin-top: 6px; font-size: 10px; }
       h2 { margin: 10px 0 5px; break-after: avoid; }
       h3 { margin: 6px 0 2px; font-size: 11.2px; break-after: avoid; }
       .role-row b { font-size: 13px; }
       li { margin: 1.5px 0; break-inside: avoid; }
       .skills { gap: 3px 14px; grid-template-columns: 120px 1fr; }
       .skills dt { font-size: 11px; }
-      .when { border: 0; padding: 0; font-size: 10.8px; }
+      .when { padding: 2px 8px; font-size: 10px; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, #fff); }
     }
   </style>
 </head>
@@ -157,7 +159,7 @@
         <div class="title">Senior DevOps / Platform Engineer · Kubernetes · AWS · Real-time VoIP</div>
       </div>
       <div class="contact">
-        <span>Ahmedabad, Gujarat, India</span>
+        <span>Ahmedabad, India</span>
         <a href="tel:+917507267198">+91-7507267198</a>
         <a href="mailto:vishalkapadi1704@gmail.com">vishalkapadi1704@gmail.com</a>
         <a href="https://www.linkedin.com/in/vishal-kapadi/">linkedin.com/in/vishal-kapadi</a>
@@ -179,13 +181,13 @@
     <ul>
       <li>Architected and leading the migration of a production UCaaS / VoIP platform from on-prem Kubernetes to <b>private Amazon EKS</b>. The dev environment runs on EKS and the production cutover is in progress.</li>
       <li>Designed the AWS foundation in <b>OpenTofu</b>: 22 reusable modules (VPC, EKS, managed node groups, RDS, DocumentDB, VPN, IAM, Route 53, Network Firewall). Dev and prod are isolated, with a shared account-level stack and plan-time preconditions that block unsafe changes.</li>
-      <li>Built <b>hybrid connectivity</b>: site-to-site IPsec VPN with BGP to on-prem pfSense firewalls (both sides configured), and Client VPN. Added AWS Network Firewall inline on the internet edge and a WAF module for the web and REST APIs. Led the RCA and fixes for a tunnel-endpoint replacement that caused a BGP outage.</li>
+      <li>Built <b>hybrid connectivity</b>: site-to-site IPsec VPN with BGP to on-prem pfSense firewalls (both sides configured), and Client VPN. Added AWS Network Firewall inline on the internet edge and a WAF module for the web and REST APIs. Led the RCA and fixes for a <span style="white-space:nowrap">tunnel-endpoint</span> replacement that caused a BGP outage.</li>
     </ul>
 
     <h3>Kubernetes platform</h3>
     <ul>
       <li>Own the platform's <b>Helm chart library (~38 charts)</b>, with each chart deployable to both on-prem and EKS through environment overlays. It covers Kamailio (SBC, edge proxy, presence), FreeSWITCH, RTPEngine, Kafka, MongoDB, MariaDB and internal services.</li>
-      <li>Brought up <b>Strimzi Kafka (KRaft)</b> to replace the legacy Kafka deployment. Sized capacity from 21 days of production peaks, set RF3 / min-ISR 2, and added operator-managed topics, full metrics and alerting, and a phased production cutover plan.</li>
+      <li>Brought up <b>Strimzi Kafka (KRaft)</b> to replace the legacy Kafka deployment. Sized capacity from 21 days of production peaks, set RF3 / <span style="white-space:nowrap">min-ISR 2</span>, and added operator-managed topics, full metrics and alerting, and a phased production cutover plan.</li>
       <li>Ran the <b>SIP edge on EKS</b>: traced trunk failures to pod-initiated SIP leaving over the site-to-site VPN with the pod's IP while the carrier allowed only the NLB's fixed IP, and moved SIP and RTP services to hostNetwork on fixed-IP nodes with Elastic IPs. Automated certificates with cert-manager and DNS with ExternalDNS and Route 53.</li>
       <li>Set up <b>secrets management</b> with External Secrets Operator, AWS Secrets Manager and least-privilege IRSA, replacing the CSI driver. EC2 hosts receive secrets through SSM.</li>
       <li>Set up <b>GitOps continuous deployment</b> with ArgoCD to the EKS dev environment, with a shared GitHub Actions workflow that bumps each service's image tag.</li>
