@@ -118,18 +118,18 @@
         --paper: #fff; --text: #111827; --muted: #374151; --faint: #9ca3af;
         --line: #e5e7eb; --line-2: #d1d5db; --accent: #1d4ed8;
       }
-      @page { size: A4; margin: 12mm; }
-      body { background: #fff; font-size: 10.8px; line-height: 1.42; }
+      @page { size: A4; margin: 10mm 12mm; }
+      body { background: #fff; font-size: 10.4px; line-height: 1.38; }
       .bar { display: none; }
       .page { margin: 0; padding: 0; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
       .top { display: block; padding-bottom: 10px; }
       h1 { font-size: 24px; margin-bottom: 2px; }
       .title { font-size: 12.5px; }
       .contact { display: flex; flex-wrap: wrap; gap: 2px 14px; text-align: left; margin-top: 6px; font-size: 10.8px; }
-      h2 { margin: 13px 0 6px; break-after: avoid; }
-      h3 { margin: 8px 0 3px; font-size: 11.5px; break-after: avoid; }
+      h2 { margin: 10px 0 5px; break-after: avoid; }
+      h3 { margin: 6px 0 2px; font-size: 11.2px; break-after: avoid; }
       .role-row b { font-size: 13px; }
-      li { margin: 2px 0; break-inside: avoid; }
+      li { margin: 1.5px 0; break-inside: avoid; }
       .skills { gap: 3px 14px; grid-template-columns: 120px 1fr; }
       .skills dt { font-size: 11px; }
       .when { border: 0; padding: 0; font-size: 10.8px; }
@@ -185,19 +185,22 @@
     <ul>
       <li>Own the platform's <b>Helm chart library (~38 charts)</b>, with each chart deployable to both on-prem and EKS through environment overlays. It covers Kamailio (SBC, edge proxy, presence), FreeSWITCH, RTPEngine, Kafka, MongoDB, MariaDB and internal services.</li>
       <li>Brought up <b>Strimzi Kafka (KRaft)</b> to replace the legacy Kafka deployment. Sized capacity from 21 days of production peaks, set RF3 / min-ISR 2, and added operator-managed topics, full metrics and alerting, and a phased production cutover plan.</li>
-      <li>Exposed the SIP edge on EKS through <b>NLBs that keep the client source IP</b> over UDP, TCP and TLS. Automated certificates with cert-manager and DNS with ExternalDNS and Route 53.</li>
+      <li>Ran the <b>SIP edge on EKS</b>: proved that AWS NLBs force client-IP preservation for UDP and that the VPC CNI randomises SNAT source ports, both of which break SIP, and moved SIP and RTP services to hostNetwork with Elastic IPs. Automated certificates with cert-manager and DNS with ExternalDNS and Route 53.</li>
       <li>Set up <b>secrets management</b> with External Secrets Operator, AWS Secrets Manager and least-privilege IRSA, replacing the CSI driver. EC2 hosts receive secrets through SSM.</li>
+      <li>Set up <b>GitOps continuous deployment</b> with ArgoCD to the EKS dev environment, with a shared GitHub Actions workflow that bumps each service's image tag.</li>
+      <li><b>Hardened container images</b> for 4 core services: Debian 13, non-root with a shared uid/gid, all Linux capabilities dropped. One image shrank from 225 MiB to 76 MiB with 0 OS CVEs in Trivy, and its CI ran 36% faster.</li>
     </ul>
 
     <h3>Reliability and observability</h3>
     <ul>
       <li>Cleared a <b>production transcription backlog</b>. Traced it to a serial pipeline capped at about 70 jobs per hour, changed the pipeline to process in parallel, and fixed a concurrency crash in the speech-to-text service. Consumer lag stayed at zero under load.</li>
-      <li>Delivered EKS observability with Prometheus, Alertmanager, Loki on S3 and Grafana Alloy, using IRSA-scoped access and SES alert routing.</li>
+      <li>Delivered EKS observability with Prometheus, Alertmanager, Loki on S3 and Grafana Alloy (IRSA-scoped access), alerting to email, Microsoft Teams and Google Chat with custom notification cards.</li>
       <li>Led incident response and RCAs for:
         <ul>
           <li>A MongoDB outage caused by expired operator-managed TLS certificates. Restored the service and verified data integrity.</li>
           <li>CephFS mounts going stale after MDS client blocklisting.</li>
-          <li>A Kafka consumer stalled by an SMTP call with no timeout.</li>
+          <li>A Kafka partition frozen for 1h20m by an SMTP send with no session timeout.</li>
+          <li>A Strimzi Cruise Control crash loop caused by CPU throttling (68% throttled; fixed by right-sizing limits).</li>
           <li>Database connection exhaustion on the SIP edge.</li>
         </ul></li>
       <li>Automated on-prem Kubernetes nodes, Nagios/NRPE monitoring and SIP edge provisioning with <b>Ansible</b>. Built container CI pipelines with GitHub Actions, publishing to GHCR.</li>
@@ -207,7 +210,7 @@
     <dl class="skills">
       <dt>AWS</dt><dd>EKS, VPC, Site-to-Site VPN with BGP, Client VPN, RDS, DocumentDB, IAM/IRSA, Route 53, Secrets Manager, SSM, NLB/ALB, S3, EFS</dd>
       <dt>Kubernetes</dt><dd>EKS, MicroK8s, Helm, Gateway API / Envoy Gateway, Strimzi, Percona MongoDB Operator, cert-manager, External Secrets, ExternalDNS, Rook-Ceph</dd>
-      <dt>IaC &amp; CI/CD</dt><dd>OpenTofu / Terraform, Ansible, GitHub Actions, Jenkins, Docker</dd>
+      <dt>IaC &amp; CI/CD</dt><dd>OpenTofu / Terraform, Ansible, ArgoCD (GitOps), GitHub Actions, Jenkins, Docker, Trivy</dd>
       <dt>Observability</dt><dd>Prometheus, Alertmanager, Grafana, Loki, Alloy, Nagios</dd>
       <dt>Real-time / VoIP</dt><dd>Kamailio, FreeSWITCH, RTPEngine, SIP/RTP troubleshooting (VoIPmonitor, sngrp, SIPp)</dd>
       <dt>Data &amp; languages</dt><dd>Kafka, MongoDB, MariaDB Galera, MySQL · Go, Bash, Python · Linux</dd>
