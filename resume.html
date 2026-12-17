@@ -185,10 +185,10 @@
     <ul>
       <li>Own the platform's <b>Helm chart library (~38 charts)</b>, with each chart deployable to both on-prem and EKS through environment overlays. It covers Kamailio (SBC, edge proxy, presence), FreeSWITCH, RTPEngine, Kafka, MongoDB, MariaDB and internal services.</li>
       <li>Brought up <b>Strimzi Kafka (KRaft)</b> to replace the legacy Kafka deployment. Sized capacity from 21 days of production peaks, set RF3 / min-ISR 2, and added operator-managed topics, full metrics and alerting, and a phased production cutover plan.</li>
-      <li>Ran the <b>SIP edge on EKS</b>: proved that AWS NLBs force client-IP preservation for UDP and that the VPC CNI randomises SNAT source ports, both of which break SIP, and moved SIP and RTP services to hostNetwork with Elastic IPs. Automated certificates with cert-manager and DNS with ExternalDNS and Route 53.</li>
+      <li>Ran the <b>SIP edge on EKS</b>: traced trunk failures to pod-initiated SIP leaving over the site-to-site VPN with the pod's IP while the carrier allowed only the NLB's fixed IP, and moved SIP and RTP services to hostNetwork on fixed-IP nodes with Elastic IPs. Automated certificates with cert-manager and DNS with ExternalDNS and Route 53.</li>
       <li>Set up <b>secrets management</b> with External Secrets Operator, AWS Secrets Manager and least-privilege IRSA, replacing the CSI driver. EC2 hosts receive secrets through SSM.</li>
       <li>Set up <b>GitOps continuous deployment</b> with ArgoCD to the EKS dev environment, with a shared GitHub Actions workflow that bumps each service's image tag.</li>
-      <li><b>Hardened container images</b> for 4 core services: Debian 13, non-root with a shared uid/gid, all Linux capabilities dropped. One image shrank from 225 MiB to 76 MiB with 0 OS CVEs in Trivy, and its CI ran 36% faster.</li>
+      <li><b>Hardened container images</b> for 4 core services: Debian 13, non-root with a shared uid/gid, all Linux capabilities dropped. HIGH/CRITICAL OS vulnerabilities fell from 1,238 to 0 on one image; sizes dropped 66% and 52%. Validated with 252 cron runs across 60 jobs.</li>
     </ul>
 
     <h3>Reliability and observability</h3>
