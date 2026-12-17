@@ -399,7 +399,7 @@
     <section id="experience">
       <div class="eyebrow reveal">01 · Experience</div>
       <h2 class="reveal">Where I work</h2>
-      <p class="sub reveal">Owning the infrastructure of a production UCaaS / VoIP platform, end to end.</p>
+      <p class="sub reveal">Owning the infrastructure of a production UCaaS / VoIP platform, end to end, working closely with developers and other engineers: unblocking them and pairing on problems both ways.</p>
 
       <div class="card job reveal">
         <div class="job-head">
@@ -509,20 +509,49 @@
           <h3>Hybrid network with BGP</h3>
           <div class="result">AWS ↔ on-prem with dynamic routing</div>
           <ul class="pts">
-            <li>Site-to-site IPsec VPN to on-prem firewalls with BGP.</li>
+            <li>Set up the site-to-site IPsec VPN with BGP on both sides: AWS and the on-prem pfSense firewalls.</li>
+            <li>Configured the pfSense side (tunnels, BGP, firewall rules) and verified connectivity in both directions.</li>
             <li>VGW vs TGW cost analysis.</li>
             <li>Troubleshot routing on both sides; wrote the RCA for a BGP outage.</li>
           </ul>
           <div class="tags"><span class="tag">aws</span><span class="tag">networking</span></div></div>
         <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></div>
+          <h3>AWS Network Firewall</h3>
+          <div class="result">Inline on the internet edge · layered allow / block lists</div>
+          <ul class="pts">
+            <li>Inline for all internet traffic in and out of the VPC, built with OpenTofu.</li>
+            <li><b>Rule order:</b> never-block allowlist first, so carriers can't be cut off by a bad entry.</li>
+            <li><b>Global block list</b> edited by hand; Terraform never overwrites its rules.</li>
+            <li><b>Automatic block list</b> synced from the SIP edge's ban list (worked on the sync job), with an allowlist for SIP trunk customers.</li>
+            <li>AWS managed threat rules in alert mode first, with alert and flow logs.</li>
+          </ul>
+          <div class="tags"><span class="tag">aws</span><span class="tag">security</span><span class="tag">networking</span></div></div>
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>AWS WAF at the gateway</h3>
+          <div class="result">Web and REST APIs behind WAF</div>
+          <ul class="pts">
+            <li><b>Wrote the WAF module</b> in OpenTofu: one regional Web ACL per environment for the web apps and REST APIs, with request logs to CloudWatch.</li>
+            <li><b>Rule order:</b> allowlist IP set, blocklist IP set, per-IP rate limit, then AWS managed rules (IP reputation, common exploits, known bad inputs, SQLi, Linux, PHP).</li>
+            <li><b>Count mode first</b> to catch false positives before blocking; one switch flips every rule to block.</li>
+            <li>Attached at the gateway level: one ALB in front of Envoy Gateway, where the web portal and REST APIs are served.</li>
+            <li>Tested with SQLi, XSS, LFI and Log4j payloads: each matched the right rule; logs show the real client IP.</li>
+          </ul>
+          <div class="tags"><span class="tag">aws</span><span class="tag">waf</span><span class="tag">security</span></div></div>
+        <div class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <h3>Incident response</h3>
-          <div class="result">MongoDB · CephFS · Kafka · Cruise Control</div>
+          <div class="result">8 root-caused incidents, from storage to SIP</div>
           <ul class="pts">
             <li><b>MongoDB</b> outage from expired operator TLS certificates; data integrity verified.</li>
             <li><b>CephFS</b> mounts gone stale after MDS blocklisting.</li>
             <li><b>Kafka</b> partition frozen for 1h20m by an SMTP send with no timeout.</li>
             <li><b>Cruise Control</b> crash loop from CPU throttling (68% → 9%).</li>
+            <li><b>SIP proxy</b> crash loop on "Too many connections": one DB connection per worker across services; raised RDS max_connections 152 → 300 via OpenTofu, no reboot.</li>
+            <li><b>SIP presence</b> crashes: a 50m CPU limit slowed the exec probe past its timeout, the kubelet killed it mid-call and the proxy died on SIGPIPE; fixed limits and probe timeout.</li>
+            <li><b>Grafana</b> unreachable: readiness flapping from a storage-layer stall in the new major version, not disk or CPU; ruled both out with metrics and logs.</li>
+            <li><b>Helm upgrades</b> failing before applying: ten ~550 KB release revisions overloaded the API call; pruned them and capped history.</li>
           </ul>
           <div class="tags"><span class="tag">sre</span><span class="tag">rca</span></div></div>
         <div class="card reveal">
