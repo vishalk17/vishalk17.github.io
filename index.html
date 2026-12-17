@@ -576,7 +576,7 @@
             <li><b>36 alert rules</b> across pods and containers (crash loops, probe failures, restarts, CPU / memory near limit), nodes (not ready, eviction, disk and inode filling up), persistent volumes, the monitoring stack itself and ExternalDNS.</li>
             <li><b>Routing:</b> one Alertmanager pipeline to email, Microsoft Teams and Google Chat.</li>
             <li><b>Notification templates:</b> redesigned the default alerts, which were cluttered and unsorted, into clean, ordered email, Teams and Google Chat cards. Built them from reusable template functions: severity colours, highlighted key values, and one shared subject that names the affected pod, node or volume (the old one came out empty for node and volume alerts).</li>
-            <li><b>Three timezones:</b> every alert shows its time in UTC, IST and US Eastern, so the client team and I read the same moment without converting.</li>
+            <li><b>Three timezones:</b> every alert shows its time in UTC (the cluster), IST (our team) and US Eastern, EST / EDT (the client), so everyone reads the same moment without converting.</li>
             <li>UIs on HTTPS through Envoy Gateway with cert-manager certificates.</li>
           </ul>
           <div class="tags"><span class="tag">alerting</span><span class="tag">prometheus</span></div></div>
