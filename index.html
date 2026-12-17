@@ -577,16 +577,17 @@
           <div class="tags"><span class="tag">alerting</span><span class="tag">prometheus</span></div></div>
         <div class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></div>
-          <h3>Automation: Ansible &amp; GitOps</h3>
+          <h3>Automation: Ansible, CI/CD &amp; GitOps</h3>
           <div class="result">Ansible top contributor (~100 commits) · ArgoCD</div>
           <ul class="pts">
             <li><b>SIP edge proxy</b> deployed end to end: Kamailio, OpenResty (LuaJIT), the PHP-FPM web app, memcached, security hardening and logging.</li>
             <li><b>On-prem Kubernetes:</b> provisioning for the 10-node MicroK8s cluster, with a configurable channel and Sealed Secrets tooling.</li>
             <li><b>Monitoring on every host:</b> Nagios NRPE with plugins built from source, and node_exporter.</li>
             <li><b>TLS renewal</b> automated with certbot, including Java keystore updates, plus an emergency manual runbook.</li>
-            <li><b>GitOps:</b> ArgoCD continuous deployment to EKS dev; a shared GitHub Actions workflow bumps each service's image tag in Git after its build.</li>
+            <li><b>CI:</b> GitHub Actions image builds with Trivy security scans, a pipeline that fails on vulnerabilities, and the Trivy database cached once (build 3m34s → 2m17s).</li>
+            <li><b>CD / GitOps:</b> ArgoCD deploys to EKS dev; a shared workflow bumps each service's image tag in Git after its build.</li>
           </ul>
-          <div class="tags"><span class="tag">ansible</span><span class="tag">argocd</span><span class="tag">gitops</span></div></div>
+          <div class="tags"><span class="tag">ansible</span><span class="tag">ci/cd</span><span class="tag">argocd</span></div></div>
       </div>
     </section>
 
