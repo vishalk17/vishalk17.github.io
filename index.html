@@ -192,6 +192,22 @@
     .tag.poc { color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 14%, transparent); }
     .tag.adopted { color: var(--accent-3); background: color-mix(in srgb, var(--accent-3) 14%, transparent); }
 
+    /* Selected work: featured cards + one-line results */
+    .result { font-weight: 600; font-size: 13.5px; color: var(--accent-3); margin-top: 6px; }
+    .grid.more { margin-top: 16px; }
+    .pts { list-style: none; margin: 12px 0 0; padding: 0; }
+    .pts li { position: relative; padding-left: 16px; margin: 0 0 7px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .pts li::before { content: ""; position: absolute; left: 1px; top: .72em; width: 6px; height: 6px; border-radius: 2px; background: color-mix(in srgb, var(--accent) 55%, transparent); }
+    .pts li b { color: var(--text); font-weight: 600; }
+    .feature { padding: 28px; border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+    .feature h3 { font-size: 19px; }
+    .feature .result {
+      font-size: 15px; font-weight: 700; margin-top: 8px; width: fit-content;
+      background: linear-gradient(100deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .feature .ico { width: 46px; height: 46px; }
+
     /* Casdoor card */
     .oss-card { padding: 30px; }
     .oss-head { display: flex; justify-content: space-between; gap: 16px; }
@@ -291,6 +307,7 @@
     /* Responsive */
     @media (max-width: 900px) {
       .grid, .grid.four { grid-template-columns: repeat(2, 1fr); }
+      .grid.featured { grid-template-columns: 1fr; }
       .tracks { grid-template-columns: 1fr; gap: 8px; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .stat:nth-child(3) { border-left: 0; }
@@ -401,7 +418,7 @@
               <li>Architected and leading the migration of a production UCaaS / VoIP platform to <b>private Amazon EKS</b>. Dev runs on EKS and the production cutover is in progress.</li>
               <li>Designed the AWS foundation in <b>OpenTofu</b>: 22 reusable modules, separate dev and prod environments, a shared account-level stack, and plan-time checks that block unsafe changes.</li>
               <li>Built <b>hybrid connectivity</b> with site-to-site IPsec VPN and BGP to on-prem firewalls, plus Client VPN. Led the RCA for a BGP outage.</li>
-              <li>Moved <b>SIP and RTP services</b> to hostNetwork with Elastic IPs and ExternalDNS, after proving why NLB UDP and VPC CNI SNAT break SIP.</li>
+              <li>Moved <b>SIP and RTP services</b> to hostNetwork on fixed-IP nodes, after tracing why pod-initiated SIP was rejected by the carrier.</li>
             </ul>
           </div>
           <div class="track">
@@ -411,7 +428,7 @@
               <li>Brought up <b>Strimzi Kafka (KRaft)</b>, sized from production peak data, with a phased production cutover plan.</li>
               <li>Set up secrets with External Secrets Operator and IRSA, certificates with cert-manager, and DNS with ExternalDNS.</li>
               <li>Set up <b>GitOps continuous deployment</b> with ArgoCD and a shared image-tag workflow.</li>
-              <li><b>Hardened container images</b> for 4 core services: Debian 13, non-root, all capabilities dropped, 0 OS CVEs.</li>
+              <li><b>Hardened container images</b> for 4 core services: Debian 13, non-root, all capabilities dropped; HIGH/CRITICAL OS CVEs 1,238 → 0 on one image.</li>
             </ul>
           </div>
           <div class="track">
@@ -429,53 +446,102 @@
     <section id="work">
       <div class="eyebrow reveal">02 · Selected work</div>
       <h2 class="reveal">Things I've built and fixed</h2>
-      <p class="sub reveal">A few pieces of work from production, from capacity planning to root-cause analysis.</p>
-      <div class="grid">
+      <p class="sub reveal">Production work, from root-cause analysis to hardening. The result of each is in one line.</p>
+      <div class="grid featured">
+        <div class="card feature reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <h3>SIP and RTP on EKS</h3>
+          <div class="result">Root-caused one-way SIP failures · moved to fixed-IP hostNetwork</div>
+          <ul class="pts">
+            <li><b>Problem:</b> the SIP trunk to the on-prem carrier SBC failed after the move to EKS.</li>
+            <li><b>Cause:</b> the carrier reached the pod through the NLB's fixed private IP, but the pod's own requests (OPTIONS, calls) went straight over the site-to-site VPN with the pod's IP. The carrier allowed only the NLB IP, so it rejected them.</li>
+            <li>Proved with node tcpdump, iptables and conntrack.</li>
+            <li><b>Fix:</b> SIP and RTP services on hostNetwork on nodes with a fixed IP (Elastic IPs, DNS via ExternalDNS), so traffic both ways uses one known IP.</li>
+            <li><b>Also found:</b> the VPC CNI's random SNAT rewriting SIP source ports.</li>
+          </ul>
+          <div class="tags"><span class="tag">kamailio</span><span class="tag">networking</span><span class="tag">rca</span></div></div>
+        <div class="card feature reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3>Container image hardening</h3>
+          <div class="result">1,238 → 0 HIGH/CRITICAL OS CVEs · images up to 66% smaller</div>
+          <ul class="pts">
+            <li>4 core services rebuilt on Debian 13: non-root with a shared uid/gid, all Linux capabilities dropped, minimal multi-stage builds.</li>
+            <li><b>Image 1:</b> HIGH/CRITICAL OS CVEs 1,238 → 0, size 225 → 76 MiB, CI 3m34s → 2m17s.</li>
+            <li><b>Image 2:</b> size 512 → 245 MB, CI time down to 3.4 min (from 4.2).</li>
+            <li><b>Validated:</b> every cron job run on a 5-minute schedule (252 runs, 60 jobs); 10 pre-existing app bugs handed to the developers.</li>
+          </ul>
+          <div class="tags"><span class="tag">security</span><span class="tag">docker</span><span class="tag">trivy</span></div></div>
+        <div class="card feature reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-10 12h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3>Production backlog fix</h3>
+          <div class="result">~70 jobs/hour ceiling removed · lag 0 under load</div>
+          <ul class="pts">
+            <li><b>Problem:</b> voicemail transcriptions arrived late.</li>
+            <li><b>Cause:</b> the pipeline handled one message at a time, capped at about 70 jobs per hour.</li>
+            <li><b>Fix:</b> parallel processing, plus a concurrency crash fixed in the speech-to-text service.</li>
+          </ul>
+          <div class="tags"><span class="tag">performance</span><span class="tag">kafka</span></div></div>
+      </div>
+      <div class="grid more">
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2z"/><path d="M12 10v6M9 13h6"/></svg></div>
+          <h3>Shared storage permissions RCA</h3>
+          <div class="result">EKS files now match the VMs (660 / 2770)</div>
+          <ul class="pts">
+            <li><b>Problem:</b> EFS was blamed for stripping file ownership and modes.</li>
+            <li><b>Proved</b> with test matrices on the VMs and 13 pods: access points replace the owner but keep modes.</li>
+            <li><b>Real cause:</b> umask 0022 in containers vs 0007 on the VMs.</li>
+            <li><b>Fix:</b> non-root images on the VMs' uid/gid and umask 0007.</li>
+          </ul>
+          <div class="tags"><span class="tag">efs</span><span class="tag">rca</span><span class="tag">security</span></div></div>
         <div class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m6.5 6.5 3.4 3.4M17.5 6.5l-3.4 3.4M6.5 17.5l3.4-3.4M17.5 17.5l-3.4-3.4"/></svg></div>
           <h3>Strimzi Kafka bring-up</h3>
-          <p>Replaced the legacy Kafka deployment with operator-managed Strimzi (KRaft). Capacity was sized from 21 days of production peaks, with RF3 / min-ISR 2, full metrics and alerting, and a phased cutover plan.</p>
+          <div class="result">Sized from 21 days of prod peaks · RF3 / min-ISR 2</div>
+          <ul class="pts">
+            <li>Replaced the legacy Kafka deployment with operator-managed Strimzi (KRaft).</li>
+            <li>Full metrics and alerting, and a phased production cutover plan.</li>
+          </ul>
           <div class="tags"><span class="tag">kafka</span><span class="tag">strimzi</span></div></div>
-        <div class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-10 12h9l-1 8 10-12h-9l1-8z"/></svg></div>
-          <h3>Production backlog fix</h3>
-          <p>Traced a transcription backlog to a serial pipeline capped at about 70 jobs per hour. Changed it to process in parallel and fixed a concurrency crash in the speech-to-text service. Lag stayed at zero under load.</p>
-          <div class="tags"><span class="tag">performance</span><span class="tag">kafka</span></div></div>
         <div class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div>
           <h3>Hybrid network with BGP</h3>
-          <p>Site-to-site IPsec VPN between AWS and on-prem firewalls with BGP dynamic routing. I did the cost analysis (VGW vs TGW), troubleshot routing between the two sides, and wrote the RCA for an outage.</p>
+          <div class="result">AWS ↔ on-prem with dynamic routing</div>
+          <ul class="pts">
+            <li>Site-to-site IPsec VPN to on-prem firewalls with BGP.</li>
+            <li>VGW vs TGW cost analysis.</li>
+            <li>Troubleshot routing on both sides; wrote the RCA for a BGP outage.</li>
+          </ul>
           <div class="tags"><span class="tag">aws</span><span class="tag">networking</span></div></div>
         <div class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
-          <h3>SIP and RTP on EKS</h3>
-          <p>Proved with node tcpdump, iptables and conntrack why SIP trunks failed on EKS: AWS NLBs force client-IP preservation for UDP, so replies left from the node IP and the on-prem stateful firewall dropped them, and the VPC CNI's random SNAT rewrote SIP source ports. Moved SIP and RTP services to hostNetwork with Elastic IPs and DNS from ExternalDNS.</p>
-          <div class="tags"><span class="tag">kamailio</span><span class="tag">networking</span></div></div>
-        <div class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-          <h3>Container image hardening</h3>
-          <p>Rebuilt the images of 4 core services on Debian 13: non-root with a shared uid/gid, all Linux capabilities dropped, minimal packages. One image went from 225 MiB to 76 MiB with 0 OS CVEs in Trivy, and its CI time fell from 3m34s to 2m17s.</p>
-          <div class="tags"><span class="tag">security</span><span class="tag">docker</span><span class="tag">trivy</span></div></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Incident response</h3>
+          <div class="result">MongoDB · CephFS · Kafka · Cruise Control</div>
+          <ul class="pts">
+            <li><b>MongoDB</b> outage from expired operator TLS certificates; data integrity verified.</li>
+            <li><b>CephFS</b> mounts gone stale after MDS blocklisting.</li>
+            <li><b>Kafka</b> partition frozen for 1h20m by an SMTP send with no timeout.</li>
+            <li><b>Cruise Control</b> crash loop from CPU throttling (68% → 9%).</li>
+          </ul>
+          <div class="tags"><span class="tag">sre</span><span class="tag">rca</span></div></div>
         <div class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3M18 15V6"/><path d="m15 9 3-3 3 3"/></svg></div>
           <h3>GitOps continuous deployment</h3>
-          <p>Set up ArgoCD continuous deployment to the EKS dev environment, with a shared GitHub Actions workflow that bumps a service's image tag in Git after each build.</p>
+          <div class="result">Build → image tag in Git → ArgoCD sync</div>
+          <ul class="pts">
+            <li>ArgoCD continuous deployment to the EKS dev environment.</li>
+            <li>Shared GitHub Actions workflow bumps a service's image tag in Git after each build.</li>
+          </ul>
           <div class="tags"><span class="tag">argocd</span><span class="tag">gitops</span></div></div>
         <div class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
           <h3>One alert pipeline, three channels</h3>
-          <p>Alertmanager routing to email, Microsoft Teams and Google Chat with matching custom notification cards. Moved the observability UIs to HTTPS on Envoy Gateway with cert-manager certificates.</p>
+          <div class="result">Email · Teams · Google Chat</div>
+          <ul class="pts">
+            <li>Alertmanager routing to all three with matching custom notification cards.</li>
+            <li>Observability UIs moved to HTTPS on Envoy Gateway with cert-manager certificates.</li>
+          </ul>
           <div class="tags"><span class="tag">alerting</span><span class="tag">prometheus</span></div></div>
-        <div class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2z"/><path d="M12 10v6M9 13h6"/></svg></div>
-          <h3>Shared storage permissions RCA</h3>
-          <p>Files written on EKS didn't match the VMs' ownership and modes, and EFS was blamed for stripping them. Audited the VMs and the 13 pods on EFS and proved with test matrices that access points replace the owner with one enforced uid/gid but keep modes; the real gap was the containers' default umask 0022 versus 0007 on the VMs. Fixed with non-root images on the VMs' uid/gid and umask 0007 in all four services, so new files match the VMs (660 / 2770).</p>
-          <div class="tags"><span class="tag">efs</span><span class="tag">rca</span><span class="tag">security</span></div></div>
-        <div class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <h3>Incident response</h3>
-          <p>Led RCAs for a MongoDB outage caused by expired operator TLS certificates (data integrity verified), stale CephFS mounts after MDS blocklisting, a Kafka partition frozen for 1h20m by an SMTP send with no session timeout, and a Strimzi Cruise Control crash loop from CPU throttling (68% throttled, 9% after right-sizing).</p>
-          <div class="tags"><span class="tag">sre</span><span class="tag">rca</span></div></div>
       </div>
     </section>
 
