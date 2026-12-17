@@ -183,7 +183,7 @@
 
     <h2>Experience</h2>
     <div class="role-row"><b>Ecosmob Technologies · Ahmedabad</b><span class="when">Jun 2023 – Present</span></div>
-    <p class="roles"><b>Senior DevOps Engineer</b> (Nov 2026 – Present) · <b>DevOps Engineer</b> (Jun 2023 – Nov 2026)<br>
+    <p class="roles"><b>Senior DevOps Engineer</b> (Apr 2026 – Present) · <b>DevOps Engineer</b> (Jun 2023 – Apr 2026)<br>
       Promoted to Senior for outstanding performance, delivery and the value brought to the client.</p>
 
     <h3>Cloud migration and AWS foundation</h3>
@@ -200,7 +200,7 @@
       <li>Moved <b>SIP and RTP to EKS</b>: root-caused trunk failures (carrier allowed only the load balancer IP, pod traffic left with its own IP) and moved them to fixed-IP host networking.</li>
       <li>Brought up <b>Strimzi Kafka</b> to replace the legacy deployment, sized from 21 days of production peaks, with metrics, alerting and a phased cutover plan.</li>
       <li><b>Hardened container images</b> for 4 core services (Debian 13, non-root, all capabilities dropped): HIGH/CRITICAL OS vulnerabilities 1,238 → 0; images up to 66% smaller.</li>
-      <li>Set up <b>GitOps</b> with ArgoCD and GitHub Actions, and <b>secrets management</b> with External Secrets, AWS Secrets Manager and least-privilege IRSA.</li>
+      <li>Set up <b>GitOps</b> with ArgoCD and GitHub Actions, <b>secrets management</b> with External Secrets and least-privilege IRSA, and <b>Casdoor SSO</b> with JWT-protected APIs at Envoy Gateway.</li>
     </ul>
 
     <h3>Reliability and observability</h3>
@@ -209,7 +209,7 @@
       <li>Brought up <b>EKS observability</b> (Prometheus, Grafana, Loki, Alloy) with 36 alert rules routed to email, Teams and Google Chat.</li>
       <li>Led <b>incident RCAs</b>: MongoDB outage from expired TLS certificates; Kafka partition frozen 1h20m by an SMTP call; crash loops from CPU throttling and database connection limits; stale CephFS mounts.</li>
       <li>Prevented file permission breakage in the <b>Ceph → EFS</b> move by enforcing ownership at two layers: EFS access points and non-root images.</li>
-      <li>Automated on-prem nodes, monitoring and SIP edge provisioning with <b>Ansible</b>.</li>
+      <li>Top contributor to the <b>Ansible</b> codebase (~100 commits): full SIP edge proxy deployment (Kamailio, OpenResty, PHP-FPM, hardening), provisioning of the 10-node on-prem Kubernetes cluster, monitoring agents and automated TLS renewal.</li>
     </ul>
 
     <h2>Skills</h2>
