@@ -470,6 +470,7 @@
             <li><b>Image 1:</b> HIGH/CRITICAL OS CVEs 1,238 → 0, size 225 → 76 MiB, CI 3m34s → 2m17s.</li>
             <li><b>Image 2:</b> size 512 → 245 MB, CI time down to 3.4 min (from 4.2).</li>
             <li><b>Validated:</b> every cron job run on a 5-minute schedule (252 runs, 60 jobs); 10 pre-existing app bugs handed to the developers.</li>
+            <li><b>Debug toolbox:</b> since the hardened images are minimal and non-root, built a VoIP debug image (sngrep, tcpdump, tshark, strace…) that attaches to any running pod as an ephemeral container with <code>kubectl debug</code>, so SIP traffic and processes can be inspected without changing the app. Built by GitHub Actions; the team added a helper script for attaching and copying captures.</li>
           </ul>
           <div class="tags"><span class="tag">security</span><span class="tag">docker</span><span class="tag">trivy</span></div></div>
         <div class="card feature reveal">
