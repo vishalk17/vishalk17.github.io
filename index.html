@@ -555,7 +555,7 @@
           <h3>Incident response</h3>
           <div class="result">9 root-caused incidents, from a server breach to SIP</div>
           <ul class="pts">
-            <li><b>Server breach:</b> a production web VM locked out over SSH. From auth and web logs, traced a web shell uploaded through a vulnerable plugin, a disable_functions bypass, a reverse shell and <b>PwnKit (CVE-2021-4034)</b> root escalation; reproduced the full chain on a cloned VM and closed it by patching polkit.</li>
+            <li><b>Server breach:</b> a production web VM locked out over SSH. From auth and web logs, traced a web shell uploaded through a vulnerable plugin, a disable_functions bypass, a reverse shell and <b>PwnKit (CVE-2021-4034)</b> root escalation; reproduced the full chain on a cloned VM and closed it by patching polkit. <a href="https://github.com/vishalk17/exploits-analysis" target="_blank" rel="noopener">Write-up ↗</a></li>
             <li><b>MongoDB</b> outage from expired operator TLS certificates; data integrity verified.</li>
             <li><b>CephFS</b> mounts gone stale after MDS blocklisting.</li>
             <li><b>Kafka</b> partition frozen for 1h20m by an SMTP send with no timeout.</li>
